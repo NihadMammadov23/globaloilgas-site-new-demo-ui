@@ -1,0 +1,29 @@
+DirectoryIndex index.html
+AddType video/mp4 .mp4
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Старые страницы прежнего сайта (*.html) ведут на главную нового
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^.+\.html$ / [R=301,L]
+# HTTPS: after SSL is enabled on the hosting, remove # in the two lines below
+# HTTPS: hostinqdə SSL aktiv olandan sonra aşağıdakı iki sətirdə # işarəsini silin
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 30 days"
+ExpiresByType image/jpeg "access plus 30 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType video/mp4 "access plus 30 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>

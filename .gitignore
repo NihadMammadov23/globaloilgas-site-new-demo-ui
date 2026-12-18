@@ -1,0 +1,6 @@
+node_modules/
+.vercel/
+.env*
+api/av-key.txt
+api/quotes-cache.json
+api/requests/*.log.php

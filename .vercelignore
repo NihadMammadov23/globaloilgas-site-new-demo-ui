@@ -1,0 +1,9 @@
+# PHP hosting files: not used on Vercel (api/request.js and api/quotes.js replace them)
+.htaccess
+api/.htaccess
+api/*.php
+api/requests
+api/av-key.txt
+api/quotes-cache.json
+README.txt
+node_modules
